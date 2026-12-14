@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Attività interdisciplinare di Italiano e Inglese per la classe quarta superiore: Don Chisciotte e l'Elmo di Mambrino attraverso un fumetto interattivo." />
+  <title>Don Chisciotte e Mambrino — Attività Interdisciplinare IT / EN (Classe IV)</title>
+
+  <!-- Google Fonts: Inter per UI, Plus Jakarta Sans per titoli, Cinzel per richiami epici, Comic Neue per i balloon del fumetto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            epic: ['Cinzel', 'serif'],
+            comic: ['"Comic Neue"', 'cursive', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+            amberGold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(226, 232, 240, 0.85);
+    }
+
+    html.dark {
+      --glass-bg: rgba(15, 23, 42, 0.85);
+      --glass-border: rgba(51, 65, 85, 0.65);
+    }
+
+    .glass-nav {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    /* Stile cornice tavola da fumetto */
+    .comic-frame {
+      border: 3px solid #1e293b;
+      box-shadow: 6px 6px 0px #1e293b;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    html.dark .comic-frame {
+      border-color: #cbd5e1;
+      box-shadow: 6px 6px 0px #475569;
+    }
+
+    /* Nuvolette (Speech Bubbles) del fumetto */
+    .speech-bubble {
+      position: relative;
+      border: 2.5px solid #1e293b;
+      box-shadow: 3px 3px 0px rgba(30, 41, 59, 0.22);
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      left: 24px;
+      border-width: 11px 10px 0;
+      border-style: solid;
+      border-color: #1e293b transparent;
+      display: block;
+      width: 0;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 26px;
+      border-width: 8px 8px 0;
+      border-style: solid;
+      border-color: #ffffff transparent;
+      display: block;
+      width: 0;
+      z-index: 1;
+    }
+
+    .speech-bubble.bubble-gold::before {
+      border-color: #fef3c7 transparent;
+    }
+
+    /* Pulsazione leggera per hotspot interattivi sulle tavole */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .hotspot-pin {
+      animation: pulseRing 2.2s infinite;
+    }
+
+    /* Transizione morbida allo scorrimento */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+
+  <!-- Script prevenzione flash tema -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body class="bg-amber-50/40 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-900 transition-colors duration-300">
+
+  <!-- =====================================================================
+       HEADER & NAVIGAZIONE INTERDISCIPLINARE
+       ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Titolo / Badge Corso -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-epic font-bold text-lg shadow-md shadow-amber-500/25 group-hover:scale-105 transition-transform">
+            DQ
+          </div>
+          <div>
+            <span class="block font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-tight">
+              Don Chisciotte &amp; Mambrino
+            </span>
+            <span class="block text-xs font-medium text-amber-700 dark:text-amber-400">
+              Classe IV Superiore · Italiano &amp; Inglese
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Navigazione principale">
+          <a href="#fumetto" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Fumetto Interattivo</a>
+          <a href="#interdisciplinare" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Confronto IT / EN</a>
+          <a href="#glossario" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Lessico Critico</a>
+          <a href="#laboratorio" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Quiz &amp; Laboratorio</a>
+        </nav>
+
+        <!-- Azioni Destra -->
+        <div class="flex items-center gap-2.5">
+          <!-- Toggle Audio Effetti Fumetto -->
+          <button
+            id="sound-toggle"
+            type="button"
+            aria-label="Attiva o disattiva effetti sonori del fumetto"
+            title="Effetti sonori"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            <svg id="sound-on-icon" class="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="sound-off-icon" class="hidden w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <!-- Toggle Tema Chiaro / Scuro -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Cambia tema chiaro o scuro"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            <svg id="icon-sun" class="hidden w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Pulsante Menu Mobile -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Apri menu"
+            aria-expanded="false"
+            class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#fumetto" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800">Fumetto Interattivo</a>
+      <a href="#interdisciplinare" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800">Confronto IT / EN</a>
+      <a href="#glossario" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800">Lessico Critico</a>
+      <a href="#laboratorio" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-slate-800">Quiz &amp; Laboratorio</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO DIDATTICO INTERDISCIPLINARE
+         ===================================================================== -->
+    <section class="relative pt-28 pb-14 md:pt-36 md:pb-20 overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[340px] rounded-full bg-amber-400/15 dark:bg-amber-500/15 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-100/90 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/50 mb-5">
+          <span>📚 Percorso Interdisciplinare · Classe IV</span>
+          <span class="hidden sm:inline">•</span>
+          <span>Italiano (Ariosto, Cervantes &amp; Barocco) × English (Novel, Romance &amp; Quixotic)</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-[1.12]">
+          Bacinella da barbiere o
+          <span class="bg-gradient-to-r from-amber-600 via-orange-500 to-indigo-600 bg-clip-text text-transparent">Elmo d'oro di Mambrino</span>?
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
+          Esplora il celebre <strong>Capitolo XXI</strong> del <em>Don Chisciotte</em> di Miguel de Cervantes attraverso un <strong>fumetto interattivo bilingue</strong>: cambia la lingua delle nuvolette, attiva la <em>Lente Prospettica</em> tra realtà e ideale cavalleresco e scopri i legami con l'<em>Orlando Furioso</em> di Ariosto e la nascita del romanzo inglese moderno.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="#fumetto" class="px-6 py-3.5 rounded-xl font-semibold text-white bg-amber-600 hover:bg-amber-700 shadow-lg shadow-amber-600/25 transition-all hover:-translate-y-0.5">
+            Leggi il Fumetto Interattivo
+          </a>
+          <a href="#interdisciplinare" class="px-6 py-3.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition-all">
+            Scheda IT / EN per l'Interrogazione
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEZIONE 1: IL FUMETTO INTERATTIVO (6 TAVOLE)
+         ===================================================================== -->
+    <section id="fumetto" class="py-14 md:py-20 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Intestazione & Barra Strumenti del Fumetto -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Graphic Novel Didattica · Capitolo XXI</span>
+            <h2 class="mt-1 font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+              L'Avventura dell'Elmo di Mambrino
+            </h2>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+              Usa i controlli per cambiare lingua, attivare lo sguardo di Don Chisciotte e cliccare sui punti luminosi <span class="inline-block w-3 h-3 rounded-full bg-amber-500 align-middle"></span> nelle tavole.
+            </p>
+          </div>
+
+          <!-- Controlli Interattivi: Lingua + Lente Prospettica + Vista -->
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Selettore Lingua Fumetto -->
+            <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" role="group" aria-label="Lingua del fumetto">
+              <button type="button" data-lang="it" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all">
+                🇮🇹 Italiano
+              </button>
+              <button type="button" data-lang="en" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                🇬🇧 English
+              </button>
+              <button type="button" data-lang="both" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                IT + EN
+              </button>
+            </div>
+
+            <!-- Toggle Lente Prospettica: Realtà vs Illusione Cavalleresca -->
+            <button
+              id="lens-toggle"
+              type="button"
+              aria-pressed="false"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-800 dark:border-slate-300 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-all"
+            >
+              <span id="lens-icon" class="text-base">👁️</span>
+              <span id="lens-label">Sguardo: Realtà (Sancho)</span>
+            </button>
+
+            <!-- Toggle Vista Singola / Tutte le Tavole -->
+            <button
+              id="view-mode-toggle"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            >
+              Vista Griglia (6 Tavole)
+            </button>
+          </div>
+        </div>
+
+        <!-- Banner Stato Lente Prospettica -->
+        <div id="lens-banner" class="mb-6 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm transition-colors">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-md font-bold bg-slate-700 text-white" id="lens-badge">REALISMO</span>
+            <span id="lens-desc" class="text-slate-700 dark:text-slate-200">
+              Stai osservando la scena con gli occhi pragmatici di <strong>Sancho Panza</strong>: un semplice barbiere con una bacinella d'ottone in testa per ripararsi dalla pioggia.
+            </span>
+          </div>
+          <button type="button" onclick="togglePerspectiveLens()" class="self-start sm:self-auto font-bold text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap">
+            Cambia punto di vista →
+          </button>
+        </div>
+
+        <!-- CONTENITORE PRINCIPALE DEL FUMETTO (VISTA TAVOLA SINGOLA) -->
+        <div id="single-comic-view">
+          <div id="comic-stage" class="comic-frame rounded-2xl overflow-hidden bg-amber-50 dark:bg-slate-900">
+            <!-- Barra Superiore Tavola (Didascalia Narratore) -->
+            <div class="bg-amber-200/90 dark:bg-amber-950/90 border-b-2 border-slate-800 dark:border-slate-400 px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span id="panel-number-badge" class="px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-300 font-comic font-bold text-xs uppercase tracking-wider">
+                  Tavola 1 di 6
+                </span>
+                <h3 id="panel-title" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-amber-100">
+                  Pioggia sulla Mancia e un bagliore lontano
+                </h3>
+              </div>
+              <span class="text-xs font-medium text-slate-700 dark:text-amber-300/90 italic">
+                Don Quijote, Parte I, Cap. XXI (1605)
+              </span>
+            </div>
+
+            <!-- Didascalia Narrativa (Caption Box in stile fumetto classico) -->
+            <div class="bg-yellow-100 dark:bg-slate-800 border-b-2 border-slate-800 dark:border-slate-500 px-5 py-3 font-comic text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-snug" id="panel-caption">
+              <!-- Popolato dinamicamente via JS -->
+            </div>
+
+            <!-- Scena Illustrata SVG + Hotspot Interattivi -->
+            <div class="relative w-full bg-sky-100 dark:bg-slate-950 overflow-hidden select-none" id="panel-artwork-container">
+              <!-- Qui viene renderizzato l'SVG della tavola corrente -->
+              <div id="panel-svg-wrapper" class="w-full"></div>
+
+              <!-- Contenitore Hotspot cliccabili -->
+              <div id="panel-hotspots" class="absolute inset-0 pointer-events-none"></div>
+            </div>
+
+            <!-- Area Dialoghi (Nuvolette Personaggi) -->
+            <div class="p-5 sm:p-6 bg-white dark:bg-slate-900 border-t-2 border-slate-800 dark:border-slate-500">
+              <div id="panel-dialogues" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Popolato dinamicamente via JS -->
+              </div>
+
+              <!-- Scelta Interattiva Finale (visibile solo nella Tavola 6) -->
+              <div id="panel-interactive-choice" class="hidden mt-6 pt-5 border-t border-dashed border-slate-300 dark:border-slate-700">
+                <p class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">
+                  🎭 Tocca a te! Come risponde Sancho al dilemma tra bacinella ed elmo?
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="choice-buttons">
+                  <button type="button" data-choice="baciyelmo" class="choice-btn p-3 rounded-xl text-left text-xs sm:text-sm font-semibold border-2 border-amber-500 bg-amber-50 dark:bg-amber-950/50 text-slate-900 dark:text-amber-100 hover:bg-amber-100 transition-all">
+                    1. Compromesso: «È un <em>bacinelmo</em> (baciyelmo)!»
+                  </button>
+                  <button type="button" data-choice="realist" class="choice-btn p-3 rounded-xl text-left text-xs sm:text-sm font-semibold border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-amber-500 transition-all">
+                    2. Realismo puro: «È solo una bacinella d'ottone!»
+                  </button>
+                  <button type="button" data-choice="idealist" class="choice-btn p-3 rounded-xl text-left text-xs sm:text-sm font-semibold border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-amber-500 transition-all">
+                    3. Adulazione: «È senz'altro l'elmo di Mambrino!»
+                  </button>
+                </div>
+                <div id="choice-outcome" class="hidden mt-4 p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controlli Navigazione tra le Tavole -->
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <button
+              id="prev-panel-btn"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            >
+              ← Tavola Precedente
+            </button>
+
+            <!-- Indicatori di avanzamento (6 pallini cliccabili) -->
+            <div class="flex items-center gap-2" id="panel-dots" aria-label="Seleziona tavola"></div>
+
+            <button
+              id="next-panel-btn"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-amber-600 hover:bg-amber-700 text-white shadow-md shadow-amber-600/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            >
+              Tavola Successiva →
+            </button>
+          </div>
+        </div>
+
+        <!-- VISTA GRIGLIA COMPLETA (TUTTE E 6 LE TAVOLE INSIEME) -->
+        <div id="grid-comic-view" class="hidden grid grid-cols-1 md:grid-cols-2 gap-7">
+          <!-- Popolato dinamicamente via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEZIONE 2: NODO INTERDISCIPLINARE (ITALIANO <-> INGLESE)
+         ===================================================================== -->
+    <section id="interdisciplinare" class="py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Collegamenti Curricolari · Classe IV</span>
+          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+            Dall'Elmo di Rinaldo al Romanzo Inglese Moderno
+          </h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+            Perché questo episodio di Cervantes è uno snodo fondamentale tra la letteratura italiana del Rinascimento-Barocco e la letteratura inglese dal Seicento al Settecento?
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <!-- Scheda 1: Italiano (Boiardo e Ariosto) -->
+          <article class="reveal rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">
+                🇮🇹 Letteratura Italiana
+              </span>
+              <span class="text-xs font-semibold text-slate-400">Boiardo &amp; Ariosto</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">
+              Chi era Mambrino? L'intertestualità cavalleresca
+            </h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Mambrino è un re pagano dell'<em>Orlando Innamorato</em> di <strong>Matteo Maria Boiardo</strong> e dell'<em>Orlando Furioso</em> di <strong>Ludovico Ariosto</strong>. Il paladino <strong>Rinaldo</strong> lo sconfigge e conquista il suo elmo fatato d'oro puro, invulnerabile a ogni colpo.
+            </p>
+            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300">
+              <strong>Scarto parodico:</strong> Nel Seicento barocco, Cervantes rovescia il mito rinascimentale: l'elmo epico diventa una bacinella da barbiere, simbolo della crisi degli ideali cavallereschi.
+            </div>
+          </article>
+
+          <!-- Scheda 2: Inglese (Shelton, Novel vs Romance) -->
+          <article class="reveal rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300">
+                🇬🇧 English Literature
+              </span>
+              <span class="text-xs font-semibold text-slate-400">1612 – 18th Century</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">
+              From Chivalric <em>Romance</em> to the Modern <em>Novel</em>
+            </h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              In 1612, <strong>Thomas Shelton</strong> published the first English translation of <em>Don Quixote</em> (while Shakespeare was still alive!). Cervantes's irony deeply shaped the rise of the English realistic <strong>novel</strong> in the 18th century.
+            </p>
+            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300">
+              <strong>Key Authors:</strong> Henry Fielding (<em>Joseph Andrews</em>, 1742, "written in imitation of Cervantes") and Laurence Sterne (<em>Tristram Shandy</em>).
+            </div>
+          </article>
+
+          <!-- Scheda 3: Prospettivismo e Lingua -->
+          <article class="reveal rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">
+                🔄 Lingua &amp; Filosofia
+              </span>
+              <span class="text-xs font-semibold text-slate-400">Baciyelmo &amp; Quixotic</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">
+              Il «Baciyelmo» e l'aggettivo inglese <em>Quixotic</em>
+            </h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Per evitare il conflitto, Sancho conia una parola-macedonia: <strong>baciyelmo</strong> (<em>bacinella + elmo</em>; in inglese <em>basin-helmet</em>). La realtà non è più univoca, ma dipende dallo sguardo di chi osserva.
+            </p>
+            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300">
+              <strong>Eredità lessicale:</strong> In inglese nasce l'aggettivo <strong><em>quixotic</em></strong> (/kwɪkˈsɒt.ɪk/): nobilmente idealista, sognatore ma poco pratico.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEZIONE 3: LESSICO CRITICO BILINGUE & FALSE FRIENDS
+         ===================================================================== -->
+    <section id="glossario" class="py-16 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Strumenti per l'Analisi del Testo</span>
+          <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+            Parole chiave e <em>False Friends</em> tra Italiano e Inglese
+          </h2>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 reveal">
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-base text-indigo-600 dark:text-indigo-400">Romance ≠ Romanzo</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-semibold">False Friend</span>
+            </div>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              In inglese <strong><em>Romance</em></strong> indica il poema/racconto cavalleresco medievale o rinascimentale pieno di magia e avventure irreali (quelli che fanno impazzire Don Chisciotte). Il romanzo moderno realistico si chiama <strong><em>Novel</em></strong>.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-base text-indigo-600 dark:text-indigo-400">Novel ≠ Novella</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-semibold">False Friend</span>
+            </div>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              L'inglese <strong><em>Novel</em></strong> corrisponde al nostro <em>romanzo</em> (opera narrativa lunga, realistica, borghese). La <em>novella</em> italiana (es. Boccaccio) si traduce in inglese con <strong><em>short story</em></strong> o <strong><em>tale</em></strong>.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-base text-amber-600 dark:text-amber-400">Quixotic / Chivalry</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-semibold">Keyword EN</span>
+            </div>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong><em>Chivalry</em></strong> = cavalleria (insieme dei codici d'onore e cortesia medievali). <strong><em>Quixotic</em></strong> = chisciottesco, mosso da nobili ideali irrealizzabili ("a quixotic quest").
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-base text-emerald-600 dark:text-emerald-400">Mock-heroic / Parody</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 font-semibold">Literary Device</span>
+            </div>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong><em>Mock-heroic</em></strong> (eroicomico): stile solenne ed epico applicato a un oggetto banale (la bacinella da barbiere trattata come reliquia sacra), tecnica centrale sia in Cervantes sia in Alexander Pope.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEZIONE 4: VERIFICA INTERATTIVA & QUADERNO DI PRODUZIONE BILINGUE
+         ===================================================================== -->
+    <section id="laboratorio" class="py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
+          <!-- Colonna Sinistra: Quiz di Autovalutazione -->
+          <div class="reveal rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Verifica Rapida · Classe IV</span>
+            <h3 class="mt-1 font-display font-bold text-2xl text-slate-900 dark:text-white">
+              Metti alla prova la tua comprensione
+            </h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              Rispondi alle 4 domande interdisciplinari (Italiano e Inglese) sull'episodio di Mambrino.
+            </p>
+
+            <form id="quiz-form" class="mt-6 space-y-5">
+              <!-- Domanda 1 -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">
+                  1. Da quale tradizione letteraria italiana proviene l'Elmo di Mambrino citato da Don Chisciotte?
+                </p>
+                <div class="mt-2.5 space-y-2 text-xs sm:text-sm">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="q1" value="a" class="accent-amber-600" />
+                    <span>Dall'<em>Orlando Innamorato</em> di Boiardo e dall'<em>Orlando Furioso</em> di Ariosto (conquistato da Rinaldo).</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="q1" value="b" class="accent-amber-600" />
+                    <span>Dal <em>Decameron</em> di Giovanni Boccaccio.</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Domanda 2 -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">
+                  2. Perché il barbiere indossa la bacinella d'ottone sulla testa nella Tavola 3?
+                </p>
+                <div class="mt-2.5 space-y-2 text-xs sm:text-sm">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="q2" value="a" class="accent-amber-600" />
+                    <span>Per sfidare a duello i cavalieri erranti della Mancia.</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="q2" value="b" class="accent-amber-600" />
+                    <span>Per riparare il suo cappello nuovo dalla pioggia improvvisa.</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Domanda 3 (English) -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">
+                  3. [English] How does Cervantes's <em>Don Quixote</em> mark the transition from <em>Romance</em> to <em>Novel</em>?
+                </p>
+                <div class="mt-2.5 space-y-2 text-xs sm:text-sm">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="q3" value="a" class="accent-amber-600" />
+                    <span>It parodies medieval chivalric <em>romances</em> by confronting heroic illusions with everyday realism.</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="q3" value="b" class="accent-amber-600" />
+                    <span>It proves that magic helmets and giants really existed in 17th-century Spain.</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Domanda 4 (English) -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                <p class="font-semibold text-sm text-slate-900 dark:text-white">
+                  4. [English] What does the English adjective <em>"quixotic"</em> mean today?
+                </p>
+                <div class="mt-2.5 space-y-2 text-xs sm:text-sm">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="q4" value="a" class="accent-amber-600" />
+                    <span>Cynical, materialistic, and strictly focused on money.</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="radio" name="q4" value="b" class="accent-amber-600" />
+                    <span>Exceedingly idealistic, noble, and romantic, yet unrealistic and impractical.</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="quiz-result" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+              <button type="submit" class="w-full py-3 px-5 rounded-xl font-semibold text-white bg-amber-600 hover:bg-amber-700 shadow-md shadow-amber-600/20 transition-all">
+                Verifica le risposte
+              </button>
+            </form>
+          </div>
+
+          <!-- Colonna Destra: Quaderno Bilingue per lo Studente -->
+          <div class="reveal rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Laboratorio di Scrittura · Produzione</span>
+              <h3 class="mt-1 font-display font-bold text-2xl text-slate-900 dark:text-white">
+                Quaderno Bilingue (IT / EN)
+              </h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Scegli una traccia e redigi un breve commento comparato da consegnare al docente:
+              </p>
+
+              <!-- Tracce cliccabili per inserire uno spunto -->
+              <div class="mt-4 flex flex-wrap gap-2">
+                <button type="button" onclick="insertPrompt('it')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition-colors">
+                  + Traccia Italiano (Realtà vs Illusione)
+                </button>
+                <button type="button" onclick="insertPrompt('en')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 transition-colors">
+                  + English Prompt (Quixotic Idealism)
+                </button>
+              </div>
+
+              <div class="mt-4">
+                <label for="student-notes" class="sr-only">Testo elaborato dello studente</label>
+                <textarea
+                  id="student-notes"
+                  rows="10"
+                  placeholder="Scrivi qui la tua riflessione interdisciplinare in italiano e/o in inglese..."
+                  class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div id="copy-feedback" class="hidden mb-3 p-3 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300"></div>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="copyNotesToClipboard()" class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm text-white bg-indigo-600 hover:bg-indigo-700 transition-colors">
+                  Copia elaborato negli appunti
+                </button>
+                <button type="button" onclick="clearNotes()" class="py-3 px-4 rounded-xl font-semibold text-sm text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  Pulisci
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div>
+        <strong class="text-slate-800 dark:text-slate-200">Attività Interdisciplinare di Inglese e Italiano</strong> · Classe IV Secondaria di II Grado
+      </div>
+      <div>
+        Percorso su Miguel de Cervantes, <em>Don Quijote</em> (Cap. XXI), Ludovico Ariosto &amp; English Novel.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODALE APPROFONDIMENTO HOTSPOT DEL FUMETTO
+       ===================================================================== -->
+  <div id="hotspot-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="hotspot-modal-title">
+    <div class="bg-white dark:bg-slate-900 border-2 border-slate-800 dark:border-slate-400 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between gap-3">
+        <span id="hotspot-modal-tag" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300">
+          Nota Letteraria
+        </span>
+        <button type="button" onclick="closeHotspotModal()" aria-label="Chiudi scheda" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <h4 id="hotspot-modal-title" class="mt-3 font-display font-bold text-xl text-slate-900 dark:text-white"></h4>
+      <p id="hotspot-modal-body-it" class="mt-3 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+      <div class="mt-3 p-3.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/70">
+        <span class="block text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1">🇬🇧 English Focus</span>
+        <p id="hotspot-modal-body-en" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button type="button" onclick="closeHotspotModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-amber-600 text-white hover:opacity-90">
+          Torna al fumetto
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT APPLICATIVO: FUMETTO INTERATTIVO, SVG DINAMICI, AUDIO E QUIZ
+       ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATABASE DELLE 6 TAVOLE DEL FUMETTO (BILINGUE + PROSPETTIVA + SVG)
+    // =========================================================================
+    const comicPanels = [
+      {
+        id: 1,
+        title: {
+          it: "Pioggia sulla Mancia e un bagliore lontano",
+          en: "Rain over La Mancha and a Distant Gleam"
+        },
+        caption: {
+          it: "Cominciò a piovigginare sulla pianura della Mancia. Don Chisciotte e Sancho procedevano al passo, quando all'orizzonte apparve un uomo a cavallo con qualcosa che brillava come oro puro...",
+          en: "A light drizzle began to fall across the plains of La Mancha. Don Quixote and Sancho were riding along when a man on horseback appeared in the distance, wearing something that gleamed like pure gold..."
+        },
+        dialogues: [
+          {
+            speaker: "Don Chisciotte",
+            type: "quixote",
+            it: "«Guarda laggiù, Sancho! Non vedi venire verso di noi un cavaliere che porta in capo l'elmo d'oro di Mambrino?»",
+            en: "“Look yonder, Sancho! Dost thou not see a knight riding toward us, bearing upon his head the golden helmet of Mambrino?”"
+          },
+          {
+            speaker: "Sancho Panza",
+            type: "sancho",
+            it: "«Per Dio, signore, io vedo soltanto un uomo su un asino bigio che porta in testa qualcosa che luccica...»",
+            en: "“By God, sir, all I see is a man upon a dapple-grey ass, wearing something shiny upon his head...”"
+          }
+        ],
+        hotspots: [
+          {
+            x: "74%",
+            y: "42%",
+            tag: "Simbolismo Visivo · Light & Illusion",
+            title: "Il luccichio che inganna i sensi",
+            it: "Nel Seicento barocco (l'epoca di Cervantes, Calderón de la Barca e Shakespeare) i sensi ingannano: un semplice riflesso del sole sull'ottone bagnato basta a scatenare l'immaginazione letteraria di Don Chisciotte.",
+            en: "In the Baroque age—shared by Cervantes and Shakespeare—appearances deceive the senses. A mere glint of sunlight on wet brass triggers Don Quixote's literary imagination."
+          }
+        ],
+        renderSvg: (isQuixoteView) => `
+          <svg viewBox="0 0 800 340" class="w-full h-auto block" role="img" aria-label="Tavola 1: Don Chisciotte e Sancho scorgono un uomo luccicante in lontananza">
+            <defs>
+              <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${isQuixoteView ? '#fde68a' : '#bae6fd'}" />
+                <stop offset="100%" stop-color="${isQuixoteView ? '#fef3c7' : '#e0f2fe'}" />
+              </linearGradient>
+              <radialGradient id="goldGlow1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <!-- Cielo e colline della Mancia -->
+            <rect width="800" height="340" fill="url(#sky1)" />
+            <path d="M0 230 Q200 185 420 225 T800 205 L800 340 L0 340 Z" fill="#d97706" opacity="0.22" />
+            <path d="M0 250 Q260 220 520 255 T800 240 L800 340 L0 340 Z" fill="#b45309" opacity="0.32" />
+            <!-- Strada polverosa -->
+            <path d="M120 340 Q380 280 610 235 L635 238 Q440 295 270 340 Z" fill="#fde68a" stroke="#92400e" stroke-width="1.5" />
+            <!-- Nuvole e pioggia leggera -->
+            <g fill="#ffffff" opacity="0.85">
+              <ellipse cx="150" cy="65" rx="55" ry="22" />
+              <ellipse cx="190" cy="60" rx="45" ry="25" />
+              <ellipse cx="460" cy="55" rx="60" ry="20" />
+            </g>
+            <g stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.75">
+              <line x1="140" y1="95" x2="130" y2="145" />
+              <line x1="180" y1="95" x2="170" y2="145" />
+              <line x1="450" y1="85" x2="440" y2="135" />
+              <line x1="490" y1="85" x2="480" y2="135" />
+            </g>
+            <!-- Figura in lontananza con bagliore -->
+            <circle cx="605" cy="182" r="${isQuixoteView ? '44' : '24'}" fill="url(#goldGlow1)" />
+            <!-- Asino / Destriero in lontananza -->
+            <ellipse cx="605" cy="222" rx="18" ry="10" fill="${isQuixoteView ? '#f8fafc' : '#64748b'}" stroke="#1e293b" stroke-width="2" />
+            <line x1="594" y1="228" x2="592" y2="245" stroke="#1e293b" stroke-width="2" />
+            <line x1="615" y1="228" x2="617" y2="245" stroke="#1e293b" stroke-width="2" />
+            <!-- Cavaliere / Barbiere in lontananza -->
+            <rect x="600" y="196" width="10" height="18" rx="3" fill="#334155" />
+            <circle cx="605" cy="190" r="6" fill="#fed7aa" stroke="#1e293b" stroke-width="1.5" />
+            <!-- Bacinella o Elmo luccicante -->
+            <path d="M595 186 Q605 174 615 186 Z" fill="#fbbf24" stroke="#92400e" stroke-width="1.5" />
+            <!-- Don Chisciotte a sinistra (profilo con lancia) -->
+            <g transform="translate(95, 130)">
+              <!-- Ronzinante -->
+              <ellipse cx="70" cy="135" rx="45" ry="20" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.5" />
+              <path d="M105 125 L130 92 L144 98 L116 135 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.5" />
+              <line x1="40" y1="150" x2="36" y2="205" stroke="#1e293b" stroke-width="3" />
+              <line x1="95" y1="150" x2="100" y2="205" stroke="#1e293b" stroke-width="3" />
+              <!-- Corpo Don Chisciotte -->
+              <rect x="55" y="72" width="24" height="52" rx="8" fill="#64748b" stroke="#1e293b" stroke-width="2.5" />
+              <circle cx="68" cy="56" r="13" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" />
+              <!-- Barba a punta e celata -->
+              <path d="M75 62 L86 73 L72 68 Z" fill="#94a3b8" />
+              <path d="M54 52 Q68 34 82 52 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2" />
+              <!-- Braccio teso che indica l'orizzonte -->
+              <line x1="76" y1="84" x2="128" y2="72" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+              <!-- Lancia lunga -->
+              <line x1="48" y1="195" x2="88" y2="12" stroke="#78350f" stroke-width="3.5" />
+              <polygon points="88,4 83,18 93,18" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5" />
+            </g>
+            <!-- Sancho Panza dietro di lui -->
+            <g transform="translate(20, 175)">
+              <ellipse cx="42" cy="105" rx="30" ry="16" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5" />
+              <line x1="24" y1="118" x2="22" y2="155" stroke="#1e293b" stroke-width="2.5" />
+              <line x1="58" y1="118" x2="60" y2="155" stroke="#1e293b" stroke-width="2.5" />
+              <ellipse cx="42" cy="75" rx="18" ry="22" fill="#92400e" stroke="#1e293b" stroke-width="2.5" />
+              <circle cx="42" cy="46" r="12" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" />
+              <ellipse cx="42" cy="36" rx="16" ry="5" fill="#78350f" stroke="#1e293b" stroke-width="2" />
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: 2,
+        title: {
+          it: "L'intuizione epica: il mito di Mambrino",
+          en: "The Epic Revelation: The Myth of Mambrino"
+        },
+        caption: {
+          it: "Nella mente di Don Chisciotte, la pianura polverosa svanisce e prende vita il mondo dell'Orlando Furioso di Ariosto e dei romanzi cavallereschi...",
+          en: "Inside Don Quixote's mind, the dusty plain fades away, replaced by the legendary world of Ariosto's Orlando Furioso and chivalric romances..."
+        },
+        dialogues: [
+          {
+            speaker: "Don Chisciotte",
+            type: "quixote",
+            it: "«Quello è l'elmo fatato di Mambrino, re moro, che Rinaldo di Montalbano conquistò in battaglia! La fortuna me lo conduce incontro!»",
+            en: "“That is the enchanted helmet of Mambrino, the Moorish king, which Rinaldo of Montalbán won in battle! Fortune brings it straight to me!”"
+          },
+          {
+            speaker: "Voce Interiore (Ideale)",
+            type: "quixote",
+            it: "«Forse chi lo indossa non ne conosce il valore immenso e lo porta come un oggetto qualunque...»",
+            en: "“Perhaps the rider knows not its priceless worth and wears it as though it were a common thing...”"
+          }
+        ],
+        hotspots: [
+          {
+            x: "50%",
+            y: "45%",
+            tag: "Intertestualità · Boiardo & Ariosto",
+            title: "Dall'Orlando Furioso al Don Chisciotte",
+            it: "Nell'Orlando Innamorato di Boiardo e nell'Orlando Furioso di Ariosto (Canto I), il paladino Rinaldo indossa l'elmo d'oro sottratto al re pagano Mambrino. Don Chisciotte legge la realtà attraverso i libri cavallereschi italiani e spagnoli.",
+            en: "In Boiardo's Orlando Innamorato and Ariosto's Orlando Furioso (Canto I), the paladin Rinaldo wears the golden helmet taken from the pagan king Mambrino. Don Quixote filters reality through Italian and Spanish chivalric books."
+          }
+        ],
+        renderSvg: (isQuixoteView) => `
+          <svg viewBox="0 0 800 340" class="w-full h-auto block" role="img" aria-label="Tavola 2: Confronto visivo tra la bacinella da barbiere e l'elmo d'oro di Mambrino">
+            <rect width="800" height="340" fill="${isQuixoteView ? '#451a03' : '#1e293b'}" />
+            <!-- Raggi di gloria sullo sfondo -->
+            <g opacity="${isQuixoteView ? '0.35' : '0.12'}" fill="#fbbf24">
+              <polygon points="400,170 220,0 320,0" />
+              <polygon points="400,170 480,0 580,0" />
+              <polygon points="400,170 800,80 800,180" />
+              <polygon points="400,170 0,80 0,180" />
+              <polygon points="400,170 250,340 360,340" />
+              <polygon points="400,170 440,340 550,340" />
+            </g>
+            <!-- Oggetto centrale che muta in base alla Lente Prospettica -->
+            ${isQuixoteView ? `
+              <!-- ELMO D'ORO DI MAMBRINO (Vista Cavalleresca) -->
+              <g transform="translate(400, 175)">
+                <ellipse cx="0" cy="85" rx="110" ry="18" fill="#fbbf24" opacity="0.25" />
+                <!-- Piumaggio eroico -->
+                <path d="M-10 -85 C-60 -135, 70 -145, 55 -75 C35 -95, -5 -80, -10 -85 Z" fill="#dc2626" stroke="#fef08a" stroke-width="2.5" />
+                <!-- Calotta d'oro cesellata -->
+                <path d="M-85 20 C-85 -75, 85 -75, 85 20 L95 45 L-95 45 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="3.5" />
+                <path d="M-65 15 C-65 -55, 65 -55, 65 15" fill="none" stroke="#fde047" stroke-width="3" />
+                <!-- Visiera e nasale -->
+                <path d="M-75 22 L0 42 L75 22 L65 55 L0 68 L-65 55 Z" fill="#d97706" stroke="#fef08a" stroke-width="2.5" />
+                <rect x="-8" y="-20" width="16" height="82" rx="4" fill="#fbbf24" stroke="#78350f" stroke-width="2" />
+                <!-- Scintille d'oro -->
+                <text x="-135" y="-40" fill="#fde047" font-size="24">✦</text>
+                <text x="115" y="-50" fill="#fde047" font-size="28">✦</text>
+                <text x="125" y="30" fill="#fde047" font-size="20">✦</text>
+                <text x="0" y="112" text-anchor="middle" fill="#fde047" font-family="Cinzel, serif" font-weight="700" font-size="16">ELMO INCANTATO DI MAMBRINO</text>
+              </g>
+            ` : `
+              <!-- BACINELLA DA BARBIERE IN OTTONE (Vista Realistica) -->
+              <g transform="translate(400, 175)">
+                <ellipse cx="0" cy="70" rx="115" ry="18" fill="#0f172a" opacity="0.45" />
+                <!-- Tesa della bacinella con incavo per il collo del cliente -->
+                <ellipse cx="0" cy="25" rx="125" ry="34" fill="#eab308" stroke="#1e293b" stroke-width="3" />
+                <!-- Incavo a mezzaluna tipico delle bacinelle da barbiere -->
+                <path d="M-38 54 Q0 32 38 54" fill="#1e293b" stroke="#1e293b" stroke-width="2" />
+                <!-- Cupola capovolta della bacinella -->
+                <path d="M-72 22 C-72 -42, 72 -42, 72 22 Z" fill="#facc15" stroke="#1e293b" stroke-width="3" />
+                <!-- Riflesso metallico e gocce d'acqua -->
+                <path d="M-45 -5 Q-20 -28 15 -22" fill="none" stroke="#fef9c3" stroke-width="4" stroke-linecap="round" />
+                <circle cx="52" cy="-8" r="4" fill="#bae6fd" />
+                <circle cx="62" cy="6" r="3.5" fill="#bae6fd" />
+                <text x="0" y="108" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-weight="700" font-size="15">BACINELLA D'OTTONE DA BARBIERE (BRASS BASIN)</text>
+              </g>
+            `}
+          </svg>
+        `
+      },
+      {
+        id: 3,
+        title: {
+          it: "La prosaica verità del barbiere del villaggio",
+          en: "The Prosaic Truth of the Village Barber"
+        },
+        caption: {
+          it: "In realtà, il misterioso cavaliere era soltanto un barbiere che andava a salassare un malato nel villaggio vicino e, sorpreso dalla pioggia, si era messo in testa la bacinella per non rovinare il cappello nuovo.",
+          en: "In truth, the mysterious knight was merely a village barber riding to bleed a patient; caught in the rain, he had clapped his brass basin onto his head to save his new hat."
+        },
+        dialogues: [
+          {
+            speaker: "Il Barbiere",
+            type: "barber",
+            it: "«Meno male che avevo con me la bacinella pulita! Così il mio cappello nuovo non si sciupa sotto quest'acquazzone.»",
+            en: "“Thank goodness I had my clean brass basin with me! This way my new hat won't be ruined in this downpour.”"
+          },
+          {
+            speaker: "Sancho Panza",
+            type: "sancho",
+            it: "«Padrone mio, badate bene a quel che dite: quella sembra proprio una bacinella da barbiere, e l'asino è un semplice asino grigio!»",
+            en: "“Good master, mind what you say: that looks mighty like a barber's basin to me, and his steed is just a plain grey donkey!”"
+          }
+        ],
+        hotspots: [
+          {
+            x: "35%",
+            y: "35%",
+            tag: "Realismo Quotidiano · Low Mimetic",
+            title: "L'irruzione della vita materiale nel romanzo",
+            it: "Mentre i poemi cavallereschi ignorano la pioggia, i cappelli nuovi e i mestieri umili, Cervantes costruisce la comicità sul dettaglio pratico: il barbiere protegge il cappello, non la vita!",
+            en: "While chivalric romances ignore rain, new hats, and humble trades, Cervantes builds his comedy on practical details: the barber is protecting his hat, not his life!"
+          }
+        ],
+        renderSvg: (isQuixoteView) => `
+          <svg viewBox="0 0 800 340" class="w-full h-auto block" role="img" aria-label="Tavola 3: Il barbiere con la bacinella in testa sotto la pioggia">
+            <rect width="800" height="340" fill="${isQuixoteView ? '#fef3c7' : '#cbd5e1'}" />
+            <path d="M0 245 L800 245 L800 340 L0 340 Z" fill="#a16207" opacity="0.35" />
+            <!-- Pioggia -->
+            <g stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 6" opacity="0.65">
+              <line x1="120" y1="20" x2="105" y2="110" />
+              <line x1="260" y1="30" x2="245" y2="120" />
+              <line x1="540" y1="25" x2="525" y2="115" />
+              <line x1="680" y1="35" x2="665" y2="125" />
+            </g>
+            <!-- Asino grigio / Destriero leardo -->
+            <g transform="translate(260, 145)">
+              <ellipse cx="120" cy="95" rx="75" ry="34" fill="${isQuixoteView ? '#f8fafc' : '#94a3b8'}" stroke="#1e293b" stroke-width="3" />
+              <!-- Collo e testa asino -->
+              <path d="M55 82 L22 35 L42 28 L75 72 Z" fill="${isQuixoteView ? '#f8fafc' : '#94a3b8'}" stroke="#1e293b" stroke-width="3" />
+              <ellipse cx="18" cy="36" rx="22" ry="13" fill="${isQuixoteView ? '#f8fafc' : '#94a3b8'}" stroke="#1e293b" stroke-width="3" />
+              <!-- Orecchie lunghe dell'asino (o criniera se vista Chisciotte) -->
+              ${isQuixoteView ? `
+                <path d="M40 28 Q62 15 78 52" fill="none" stroke="#fbbf24" stroke-width="6" />
+              ` : `
+                <ellipse cx="32" cy="10" rx="5" ry="18" transform="rotate(-15 32 10)" fill="#64748b" stroke="#1e293b" stroke-width="2.5" />
+                <ellipse cx="42" cy="12" rx="5" ry="18" transform="rotate(10 42 12)" fill="#64748b" stroke="#1e293b" stroke-width="2.5" />
+              `}
+              <!-- Zampe -->
+              <line x1="72" y1="124" x2="66" y2="185" stroke="#1e293b" stroke-width="4" />
+              <line x1="95" y1="126" x2="92" y2="185" stroke="#1e293b" stroke-width="4" />
+              <line x1="152" y1="126" x2="155" y2="185" stroke="#1e293b" stroke-width="4" />
+              <line x1="175" y1="124" x2="180" y2="185" stroke="#1e293b" stroke-width="4" />
+            </g>
+            <!-- Il Barbiere in sella -->
+            <g transform="translate(345, 72)">
+              <!-- Mantello -->
+              <path d="M15 65 L58 65 L68 135 L5 135 Z" fill="#475569" stroke="#1e293b" stroke-width="3" />
+              <!-- Testa del barbiere con espressione pacifica -->
+              <circle cx="36" cy="46" r="19" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
+              <circle cx="29" cy="43" r="2.2" fill="#1e293b" />
+              <circle cx="42" cy="43" r="2.2" fill="#1e293b" />
+              <path d="M30 53 Q36 58 42 53" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+              <!-- Bacinella d'ottone o Elmo d'oro in testa -->
+              ${isQuixoteView ? `
+                <path d="M12 34 C12 -2, 60 -2, 60 34 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="3" />
+                <path d="M34 2 C22 -22, 55 -25, 50 -2" fill="#dc2626" />
+              ` : `
+                <ellipse cx="36" cy="31" rx="34" ry="8" fill="#eab308" stroke="#1e293b" stroke-width="2.5" />
+                <path d="M14 30 C14 6, 58 6, 58 30 Z" fill="#facc15" stroke="#1e293b" stroke-width="2.5" />
+              `}
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: 4,
+        title: {
+          it: "L'assalto dell'eroe e la fuga del barbiere",
+          en: "The Knight's Charge and the Barber's Flight"
+        },
+        caption: {
+          it: "Senza nemmeno chiedere spiegazioni, Don Chisciotte spronò Ronzinante al galoppo con la lancia in resta, gridando come in un torneo medievale!",
+          en: "Without pausing to ask a single question, Don Quixote spurred Rocinante to a gallop with his lance couched, shouting as if in a medieval tournament!"
+        },
+        dialogues: [
+          {
+            speaker: "Don Chisciotte",
+            type: "quixote",
+            it: "«Difenditi, vile creatura, o consegnami di buon grado ciò che per diritto di cavalleria mi spetta!»",
+            en: "“Defend thyself, vile creature, or yield to me of thine own free will that which is mine by right of chivalry!”"
+          },
+          {
+            speaker: "Il Barbiere (in fuga)",
+            type: "barber",
+            it: "«Aiuto! Un pazzo furioso! Prendetevi la bacinella e tutto, purché mi lasciate la pelle!»",
+            en: "“Help! A raving madman! Take the basin and everything else, so long as you spare my life!”"
+          }
+        ],
+        hotspots: [
+          {
+            x: "66%",
+            y: "58%",
+            tag: "Comicità Slapstick & Ironia",
+            title: "Lo scontro asimmetrico",
+            it: "La comicità nasce dalla totale asimmetria: Don Chisciotte parla con il registro alto dell'epica cavalleresca, mentre il barbiere si lascia scivolare giù dall'asino e fugge a gambe levate per la campagna.",
+            en: "The humor arises from total asymmetry: Don Quixote uses the lofty register of chivalric epic, while the barber slides off his donkey and bolts across the fields."
+          }
+        ],
+        renderSvg: (isQuixoteView) => `
+          <svg viewBox="0 0 800 340" class="w-full h-auto block" role="img" aria-label="Tavola 4: Don Chisciotte carica con la lancia e il barbiere fugge lasciando cadere la bacinella">
+            <rect width="800" height="340" fill="${isQuixoteView ? '#ffedd5' : '#e2e8f0'}" />
+            <!-- Linee cinetiche di velocità -->
+            <g stroke="#f59e0b" stroke-width="3" opacity="0.55">
+              <line x1="30" y1="90" x2="210" y2="90" />
+              <line x1="15" y1="140" x2="180" y2="140" />
+              <line x1="40" y1="190" x2="220" y2="190" />
+            </g>
+            <path d="M0 265 L800 265 L800 340 L0 340 Z" fill="#b45309" opacity="0.35" />
+            <!-- Don Chisciotte alla carica -->
+            <g transform="translate(130, 110)">
+              <ellipse cx="95" cy="115" rx="62" ry="26" fill="#f8fafc" stroke="#1e293b" stroke-width="3" />
+              <path d="M145 102 L185 72 L198 84 L158 118 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="3" />
+              <!-- Zampe al galoppo -->
+              <line x1="45" y1="130" x2="18" y2="168" stroke="#1e293b" stroke-width="4" />
+              <line x1="140" y1="130" x2="175" y2="162" stroke="#1e293b" stroke-width="4" />
+              <!-- Cavaliere inclinato in avanti -->
+              <rect x="78" y="42" width="28" height="58" rx="8" transform="rotate(14 78 42)" fill="#475569" stroke="#1e293b" stroke-width="3" />
+              <circle cx="102" cy="28" r="15" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
+              <path d="M86 24 Q102 4 118 24 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5" />
+              <!-- Lancia orizzontale in resta -->
+              <line x1="40" y1="68" x2="295" y2="68" stroke="#78350f" stroke-width="4.5" />
+              <polygon points="308,68 290,61 290,75" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" />
+            </g>
+            <!-- Bacinella / Elmo che vola in aria -->
+            <g transform="translate(505, 110) rotate(-18)">
+              <ellipse cx="0" cy="14" rx="34" ry="8" fill="#eab308" stroke="#1e293b" stroke-width="2.5" />
+              <path d="M-22 12 C-22 -12, 22 -12, 22 12 Z" fill="#facc15" stroke="#1e293b" stroke-width="2.5" />
+              <text x="-45" y="-12" fill="#dc2626" font-family="Comic Neue, sans-serif" font-weight="700" font-size="18">CLANG!</text>
+            </g>
+            <!-- Il barbiere che corre via spaventato a destra -->
+            <g transform="translate(615, 145)">
+              <circle cx="35" cy="24" r="15" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" />
+              <!-- Espressione spaventata -->
+              <circle cx="39" cy="21" r="2" fill="#1e293b" />
+              <ellipse cx="38" cy="30" rx="3.5" ry="4.5" fill="#1e293b" />
+              <rect x="22" y="42" width="24" height="46" rx="6" transform="rotate(18 22 42)" fill="#475569" stroke="#1e293b" stroke-width="2.5" />
+              <!-- Braccia alzate e gambe in corsa -->
+              <line x1="35" y1="48" x2="65" y2="22" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="25" y1="86" x2="5" y2="122" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+              <line x1="36" y1="86" x2="62" y2="118" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: 5,
+        title: {
+          it: "L'incoronazione grottesca con la bacinella",
+          en: "The Grotesque Coronation with the Basin"
+        },
+        caption: {
+          it: "Sancho raccolse la bacinella da terra. Don Chisciotte se la calcò subito in testa con solenne dignità, trovando persino una spiegazione fantastica alla sua strana forma...",
+          en: "Sancho picked the basin up from the dust. Don Quixote promptly clapped it onto his head with solemn dignity, inventing a fantastical excuse for its odd shape..."
+        },
+        dialogues: [
+          {
+            speaker: "Don Chisciotte",
+            type: "quixote",
+            it: "«L'elmo è un po' largo... Certo il pagano per cui fu forgiato aveva una testa enorme! E un ignorante deve averne fuso metà per l'oro puro, trasformandolo in una bacinella!»",
+            en: "“The helmet is somewhat wide... Surely the pagan for whom it was forged had an enormous head! And some fool must have melted half of it down for its pure gold, making it look like a basin!”"
+          },
+          {
+            speaker: "Sancho Panza",
+            type: "sancho",
+            it: "«Ah, ah, ah! Scusate, signore, ma vedervi con una bacinella da barbiere in testa mi fa scoppiare dalle risa!»",
+            en: "“Ha, ha, ha! Forgive me, master, but seeing you with a barber's basin upon your head makes me burst with laughter!”"
+          }
+        ],
+        hotspots: [
+          {
+            x: "34%",
+            y: "26%",
+            tag: "Meccanismo Psicologico · Self-Deception",
+            title: "La razionalizzazione dell'illusione",
+            it: "Nota l'intelligenza folle di Don Chisciotte: egli vede che l'oggetto ha la forma di una bacinella, ma invece di arrendersi alla realtà, inventa una storia secondaria (la fusione dell'oro) per salvare il suo sogno!",
+            en: "Notice Don Quixote's clever madness: he sees that the object has the shape of a basin, yet rather than surrendering to reality, he invents a secondary story (melted gold) to preserve his dream!"
+          }
+        ],
+        renderSvg: (isQuixoteView) => `
+          <svg viewBox="0 0 800 340" class="w-full h-auto block" role="img" aria-label="Tavola 5: Don Chisciotte indossa la bacinella in testa mentre Sancho ride">
+            <rect width="800" height="340" fill="${isQuixoteView ? '#fef3c7' : '#f1f5f9'}" />
+            <path d="M0 265 L800 265 L800 340 L0 340 Z" fill="#d97706" opacity="0.25" />
+            <!-- Ritratto mezzo busto di Don Chisciotte fiero a sinistra -->
+            <g transform="translate(220, 65)">
+              <!-- Busto armatura -->
+              <path d="M15 130 Q65 105 115 130 L125 205 L5 205 Z" fill="#64748b" stroke="#1e293b" stroke-width="3" />
+              <!-- Volto allungato e fiero -->
+              <ellipse cx="65" cy="92" rx="26" ry="34" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
+              <!-- Baffi e pizzetto -->
+              <path d="M46 104 Q65 98 84 104" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" />
+              <polygon points="60,122 70,122 65,140" fill="#64748b" />
+              <!-- Sguardo nobile -->
+              <circle cx="55" cy="84" r="2.5" fill="#1e293b" />
+              <circle cx="75" cy="84" r="2.5" fill="#1e293b" />
+              <!-- In testa: Bacinella larga o Elmo d'oro regale -->
+              ${isQuixoteView ? `
+                <path d="M24 68 C24 8, 106 8, 106 68 L116 80 L14 80 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="3" />
+                <path d="M62 12 C40 -25, 95 -28, 86 10" fill="#dc2626" />
+              ` : `
+                <ellipse cx="65" cy="66" rx="58" ry="12" fill="#eab308" stroke="#1e293b" stroke-width="3" />
+                <path d="M32 64 C32 26, 98 26, 98 64 Z" fill="#facc15" stroke="#1e293b" stroke-width="3" />
+              `}
+            </g>
+            <!-- Sancho che si tiene la pancia dalle risate a destra -->
+            <g transform="translate(500, 115)">
+              <ellipse cx="60" cy="115" rx="44" ry="48" fill="#92400e" stroke="#1e293b" stroke-width="3" />
+              <circle cx="60" cy="48" r="24" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
+              <!-- Occhi strizzati dal ridere e bocca aperta -->
+              <path d="M48 44 Q53 39 58 44" fill="none" stroke="#1e293b" stroke-width="2.5" />
+              <path d="M64 44 Q69 39 74 44" fill="none" stroke="#1e293b" stroke-width="2.5" />
+              <path d="M50 56 Q60 72 70 56 Z" fill="#dc2626" stroke="#1e293b" stroke-width="2" />
+              <text x="102" y="38" fill="#1e293b" font-family="Comic Neue, sans-serif" font-weight="700" font-size="20">AH! AH!</text>
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: 6,
+        title: {
+          it: "Il «Baciyelmo»: quando la realtà diventa dialogo",
+          en: "The “Basin-Helmet”: When Reality Becomes Dialogue"
+        },
+        caption: {
+          it: "Nei capitoli successivi, di fronte alle proteste del barbiere derubato, Sancho inventerà una parola destinata a fare la storia della letteratura europea: il «baciyelmo»...",
+          en: "Later on, when the robbed barber demands his property back, Sancho coins a word destined to make European literary history: the “basin-helmet” (baciyelmo)..."
+        },
+        dialogues: [
+          {
+            speaker: "Don Chisciotte",
+            type: "quixote",
+            it: "«Ciò che a te pare bacinella da barbiere, a me pare l'elmo di Mambrino, e a un altro parrà un'altra cosa ancora!»",
+            en: "“That which looks like a barber's basin to thee, looks like Mambrino's helmet to me, and to another man it will look like something else!”"
+          },
+          {
+            speaker: "Sancho Panza",
+            type: "sancho",
+            it: "«Per mettere tutti d'accordo, diciamo che questo oggetto è un autentico... BACINELMO (Baciyelmo)!»",
+            en: "“To keep the peace between us all, let us agree that this object is a genuine... BASIN-HELMET (Baciyelmo)!”"
+          }
+        ],
+        hotspots: [
+          {
+            x: "50%",
+            y: "42%",
+            tag: "Prospettivismo Moderno · Perspectivism",
+            title: "Perché Cervantes è il padre del romanzo moderno",
+            it: "Con la frase «a te pare bacinella, a me pare elmo», Cervantes inaugura il relativismo prospettico moderno: non esiste più una verità dogmatica unica, ma il confronto tra coscienze diverse (anticipando Sterne e Pirandello).",
+            en: "With “to thee it looks like a basin, to me like a helmet,” Cervantes inaugurates modern perspectivism: truth is no longer single and dogmatic, but born from the dialogue of different minds."
+          }
+        ],
+        renderSvg: (isQuixoteView) => `
+          <svg viewBox="0 0 800 340" class="w-full h-auto block" role="img" aria-label="Tavola 6: Il compromesso filosofico del Baciyelmo tra Don Chisciotte e Sancho">
+            <defs>
+              <linearGradient id="splitBg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="50%" stop-color="#fef3c7" />
+                <stop offset="50%" stop-color="#e0e7ff" />
+              </linearGradient>
+            </defs>
+            <rect width="800" height="340" fill="url(#splitBg)" />
+            <!-- Linea centrale simbolica -->
+            <line x1="400" y1="0" x2="400" y2="340" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="8 6" />
+            <!-- Etichette concettuali -->
+            <text x="200" y="36" text-anchor="middle" fill="#b45309" font-family="Cinzel, serif" font-weight="700" font-size="15">IDEALE · CHIVALRY</text>
+            <text x="600" y="36" text-anchor="middle" fill="#3730a3" font-family="Inter, sans-serif" font-weight="700" font-size="15">REALE · REALISM</text>
+
+            <!-- Oggetto ibrido al centro: Metà Elmo d'oro, Metà Bacinella -->
+            <g transform="translate(400, 165)">
+              <circle cx="0" cy="0" r="88" fill="#ffffff" stroke="#1e293b" stroke-width="3" />
+              <!-- Metà sinistra: Elmo piumato -->
+              <path d="M0 -42 C-48 -42, -48 22, 0 22 Z" fill="#f59e0b" stroke="#1e293b" stroke-width="2.5" />
+              <path d="M-4 -42 C-28 -72, 0 -75, 0 -42 Z" fill="#dc2626" />
+              <!-- Metà destra: Bacinella con tesa -->
+              <path d="M0 -30 C36 -30, 36 16, 0 16 Z" fill="#facc15" stroke="#1e293b" stroke-width="2.5" />
+              <path d="M0 16 L54 16 Q54 26 0 26 Z" fill="#eab308" stroke="#1e293b" stroke-width="2.5" />
+              <text x="0" y="60" text-anchor="middle" fill="#1e293b" font-family="Comic Neue, sans-serif" font-weight="700" font-size="17">«BACIYELMO»</text>
+            </g>
+
+            <!-- Don Chisciotte a sinistra -->
+            <g transform="translate(115, 135)">
+              <circle cx="50" cy="50" r="30" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
+              <path d="M22 38 Q50 10 78 38 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5" />
+              <path d="M10 135 Q50 105 90 135 Z" fill="#64748b" stroke="#1e293b" stroke-width="3" />
+            </g>
+
+            <!-- Sancho Panza a destra -->
+            <g transform="translate(585, 135)">
+              <circle cx="50" cy="50" r="30" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
+              <ellipse cx="50" cy="26" rx="36" ry="8" fill="#78350f" stroke="#1e293b" stroke-width="2.5" />
+              <path d="M10 135 Q50 105 90 135 Z" fill="#92400e" stroke="#1e293b" stroke-width="3" />
+            </g>
+          </svg>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATO APPLICATIVO E GESTIONE AUDIO WEB AUDIO API
+    // =========================================================================
+    let currentPanelIndex = 0;
+    let currentLang = 'it'; // 'it' | 'en' | 'both'
+    let isQuixoteLens = false;
+    let isGridView = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playComicSound(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'flip') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === 'lens') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(isQuixoteLens ? 440 : 330, now);
+          osc.frequency.exponentialRampToValueAtTime(isQuixoteLens ? 660 : 220, now + 0.16);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else if (type === 'clang') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(780, now);
+          osc.frequency.exponentialRampToValueAtTime(390, now + 0.25);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {
+        // Ignora silenziosamente se l'audio è bloccato dal browser
+      }
+    }
+
+    // =========================================================================
+    // 3. RENDERING DEL FUMETTO (TAVOLA SINGOLA E GRIGLIA)
+    // =========================================================================
+    function formatDialogueHtml(dialogue) {
+      const isQuixote = dialogue.type === 'quixote';
+      const badgeColor = isQuixote
+        ? 'bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200'
+        : dialogue.type === 'sancho'
+          ? 'bg-indigo-100 text-indigo-900 dark:bg-indigo-900/60 dark:text-indigo-200'
+          : 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200';
+
+      const bubbleBg = isQuixote
+        ? 'bg-amber-50/90 dark:bg-slate-800 bubble-gold'
+        : 'bg-white dark:bg-slate-800';
+
+      let textContent = '';
+      if (currentLang === 'it') {
+        textContent = `<p class="font-comic text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-snug">${dialogue.it}</p>`;
+      } else if (currentLang === 'en') {
+        textContent = `<p class="font-comic text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-snug">${dialogue.en}</p>`;
+      } else {
+        textContent = `
+          <p class="font-comic text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-snug">${dialogue.it}</p>
+          <p class="mt-2 pt-2 border-t border-dashed border-slate-300 dark:border-slate-600 font-comic italic text-xs sm:text-sm text-indigo-800 dark:text-indigo-300 leading-snug">${dialogue.en}</p>
+        `;
+      }
+
+      return `
+        <div class="speech-bubble ${bubbleBg} rounded-2xl p-4">
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide mb-1.5 ${badgeColor}">
+            ${dialogue.speaker}
+          </span>
+          ${textContent}
+        </div>
+      `;
+    }
+
+    function renderSinglePanel() {
+      const panel = comicPanels[currentPanelIndex];
+
+      // Aggiorna intestazione tavola
+      document.getElementById('panel-number-badge').textContent = `Tavola ${panel.id} di ${comicPanels.length}`;
+      document.getElementById('panel-title').textContent =
+        currentLang === 'en' ? panel.title.en : panel.title.it;
+
+      // Didascalia
+      const captionEl = document.getElementById('panel-caption');
+      if (currentLang === 'it') {
+        captionEl.innerHTML = panel.caption.it;
+      } else if (currentLang === 'en') {
+        captionEl.innerHTML = panel.caption.en;
+      } else {
+        captionEl.innerHTML = `
+          <div>${panel.caption.it}</div>
+          <div class="mt-1.5 text-xs sm:text-sm italic text-indigo-800 dark:text-indigo-300">${panel.caption.en}</div>
+        `;
+      }
+
+      // Render SVG
+      document.getElementById('panel-svg-wrapper').innerHTML = panel.renderSvg(isQuixoteLens);
+
+      // Render Hotspot cliccabili
+      const hotspotsContainer = document.getElementById('panel-hotspots');
+      hotspotsContainer.innerHTML = '';
+      panel.hotspots.forEach((hs, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.left = hs.x;
+        btn.style.top = hs.y;
+        btn.setAttribute('aria-label', `Approfondimento: ${hs.title}`);
+        btn.className = 'hotspot-pin pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-amber-500 border-2 border-white text-slate-950 font-bold text-xs flex items-center justify-center shadow-lg hover:scale-110 transition-transform focus:outline-none';
+        btn.textContent = '?';
+        btn.addEventListener('click', () => {
+          playComicSound('clang');
+          openHotspotModal(hs);
+        });
+        hotspotsContainer.appendChild(btn);
+      });
+
+      // Render Dialoghi
+      const dialoguesContainer = document.getElementById('panel-dialogues');
+      dialoguesContainer.innerHTML = panel.dialogues.map(formatDialogueHtml).join('');
+
+      // Mostra la scelta interattiva solo sull'ultima tavola (Tavola 6)
+      const choiceBox = document.getElementById('panel-interactive-choice');
+      if (panel.id === 6) {
+        choiceBox.classList.remove('hidden');
+      } else {
+        choiceBox.classList.add('hidden');
+      }
+
+      // Aggiorna stato pulsanti Precedente / Successiva
+      document.getElementById('prev-panel-btn').disabled = currentPanelIndex === 0;
+      document.getElementById('next-panel-btn').disabled = currentPanelIndex === comicPanels.length - 1;
+
+      // Aggiorna pallini di avanzamento
+      const dotsContainer = document.getElementById('panel-dots');
+      dotsContainer.innerHTML = '';
+      comicPanels.forEach((p, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Vai alla tavola ${p.id}`);
+        dot.className = idx === currentPanelIndex
+          ? 'w-8 h-3 rounded-full bg-amber-600 transition-all'
+          : 'w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-700 hover:bg-amber-400 transition-all';
+        dot.addEventListener('click', () => {
+          currentPanelIndex = idx;
+          playComicSound('flip');
+          renderSinglePanel();
+        });
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function renderGridPanels() {
+      const gridContainer = document.getElementById('grid-comic-view');
+      gridContainer.innerHTML = comicPanels.map(panel => `
+        <article class="comic-frame rounded-2xl overflow-hidden bg-white dark:bg-slate-900 flex flex-col">
+          <div class="bg-amber-200/90 dark:bg-amber-950/90 border-b-2 border-slate-800 dark:border-slate-500 px-4 py-2.5 flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 font-comic font-bold text-xs">Tavola ${panel.id}</span>
+            <h4 class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-amber-100 truncate ml-2">
+              ${currentLang === 'en' ? panel.title.en : panel.title.it}
+            </h4>
+          </div>
+          <div class="bg-yellow-100 dark:bg-slate-800 border-b-2 border-slate-800 dark:border-slate-500 px-4 py-2 font-comic text-xs text-slate-800 dark:text-slate-100">
+            ${currentLang === 'en' ? panel.caption.en : panel.caption.it}
+          </div>
+          <div>${panel.renderSvg(isQuixoteLens)}</div>
+          <div class="p-4 space-y-3 flex-1 bg-white dark:bg-slate-900 border-t-2 border-slate-800 dark:border-slate-500">
+            ${panel.dialogues.map(formatDialogueHtml).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function refreshComicView() {
+      if (isGridView) {
+        renderGridPanels();
+      } else {
+        renderSinglePanel();
+      }
+    }
+
+    // =========================================================================
+    // 4. CONTROLLI INTERATTIVI: LENTE PROSPETTICA, LINGUA, MODALE HOTSPOT
+    // =========================================================================
+    function togglePerspectiveLens() {
+      isQuixoteLens = !isQuixoteLens;
+      playComicSound('lens');
+
+      const lensToggleBtn = document.getElementById('lens-toggle');
+      const lensIcon = document.getElementById('lens-icon');
+      const lensLabel = document.getElementById('lens-label');
+      const lensBadge = document.getElementById('lens-badge');
+      const lensDesc = document.getElementById('lens-desc');
+      const lensBanner = document.getElementById('lens-banner');
+
+      lensToggleBtn.setAttribute('aria-pressed', String(isQuixoteLens));
+
+      if (isQuixoteLens) {
+        lensIcon.textContent = '✨';
+        lensLabel.textContent = 'Sguardo: Ideale (Don Chisciotte)';
+        lensToggleBtn.classList.add('bg-amber-400', 'text-slate-950', 'border-amber-700');
+        lensToggleBtn.classList.remove('bg-slate-100', 'dark:bg-slate-800');
+        lensBadge.textContent = 'IDEALE CAVALLERESCO';
+        lensBadge.className = 'px-2.5 py-0.5 rounded-md font-bold bg-amber-500 text-slate-950';
+        lensDesc.innerHTML = 'Stai guardando il mondo con gli occhi di <strong>Don Chisciotte</strong>: l’ottone si trasforma nell’<strong>Elmo d’oro di Mambrino</strong> e ogni viandante diventa un cavaliere epico!';
+        lensBanner.classList.add('bg-amber-50', 'dark:bg-amber-950/40', 'border-amber-300', 'dark:border-amber-800');
+      } else {
+        lensIcon.textContent = '👁️';
+        lensLabel.textContent = 'Sguardo: Realtà (Sancho)';
+        lensToggleBtn.classList.remove('bg-amber-400', 'text-slate-950', 'border-amber-700');
+        lensToggleBtn.classList.add('bg-slate-100', 'dark:bg-slate-800');
+        lensBadge.textContent = 'REALISMO';
+        lensBadge.className = 'px-2.5 py-0.5 rounded-md font-bold bg-slate-700 text-white';
+        lensDesc.innerHTML = 'Stai osservando la scena con gli occhi pragmatici di <strong>Sancho Panza</strong>: un semplice barbiere con una bacinella d’ottone in testa per ripararsi dalla pioggia.';
+        lensBanner.classList.remove('bg-amber-50', 'dark:bg-amber-950/40', 'border-amber-300', 'dark:border-amber-800');
+      }
+
+      refreshComicView();
+    }
+
+    function openHotspotModal(hs) {
+      document.getElementById('hotspot-modal-tag').textContent = hs.tag;
+      document.getElementById('hotspot-modal-title').textContent = hs.title;
+      document.getElementById('hotspot-modal-body-it').textContent = hs.it;
+      document.getElementById('hotspot-modal-body-en').textContent = hs.en;
+      document.getElementById('hotspot-modal').classList.remove('hidden');
+    }
+
+    function closeHotspotModal() {
+      document.getElementById('hotspot-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 5. QUADERNO BILINGUE: TRACCE E COPIA NEGLI APPUNTI
+    // =========================================================================
+    function insertPrompt(lang) {
+      const textarea = document.getElementById('student-notes');
+      const prompts = {
+        it: "[TRACCIA ITALIANO] Nell'episodio dell'Elmo di Mambrino (Cap. XXI), Cervantes mette a confronto la visione epico-cavalleresca di Don Chisciotte (legata all'Orlando Furioso di Ariosto) e il realismo concreto di Sancho Panza. Secondo me, il compromesso del 'baciyelmo' dimostra che...\n\n",
+        en: "[ENGLISH ANALYSIS] In Chapter XXI of Don Quixote, the episode of Mambrino's Helmet highlights the clash between chivalric romance and modern realism. The English adjective 'quixotic' describes Don Quixote's attitude because...\n\n"
+      };
+      textarea.value = (textarea.value ? textarea.value + "\n" : "") + prompts[lang];
+      textarea.focus();
+    }
+
+    function copyNotesToClipboard() {
+      const textarea = document.getElementById('student-notes');
+      const feedback = document.getElementById('copy-feedback');
+
+      if (!textarea.value.trim()) {
+        feedback.textContent = "Scrivi prima qualche riga o inserisci una traccia guidata!";
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        feedback.textContent = "Elaborato copiato negli appunti! Ora puoi incollarlo nella piattaforma della classe.";
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = "Seleziona il testo nella casella e premi Ctrl+C (o Cmd+C) per copiarlo.";
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    function clearNotes() {
+      document.getElementById('student-notes').value = '';
+      document.getElementById('copy-feedback').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 6. INIZIALIZZAZIONE EVENTI AL CARICAMENTO DELLA PAGINA
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        // Render iniziale fumetto
+        renderSinglePanel();
+
+        // Toggle Tema Chiaro/Scuro
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const iconSun = document.getElementById('icon-sun');
+        const iconMoon = document.getElementById('icon-moon');
+
+        function syncThemeIcons() {
+          const isDark = document.documentElement.classList.contains('dark');
+          iconSun.classList.toggle('hidden', !isDark);
+          iconMoon.classList.toggle('hidden', isDark);
+        }
+        syncThemeIcons();
+
+        themeToggleBtn.addEventListener('click', () => {
+          document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+          } catch (e) {}
+          syncThemeIcons();
+        });
+
+        // Toggle Audio
+        const soundToggleBtn = document.getElementById('sound-toggle');
+        const soundOnIcon = document.getElementById('sound-on-icon');
+        const soundOffIcon = document.getElementById('sound-off-icon');
+        soundToggleBtn.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          soundOnIcon.classList.toggle('hidden', !soundEnabled);
+          soundOffIcon.classList.toggle('hidden', soundEnabled);
+        });
+
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+          const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          mobileMenuBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Controlli Lingua Fumetto
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentLang = btn.getAttribute('data-lang');
+            document.querySelectorAll('.lang-btn').forEach(b => {
+              b.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+              b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            playComicSound('flip');
+            refreshComicView();
+          });
+        });
+
+        // Controllo Lente Prospettica
+        document.getElementById('lens-toggle').addEventListener('click', togglePerspectiveLens);
+
+        // Controllo Vista Singola vs Vista Griglia
+        const viewModeBtn = document.getElementById('view-mode-toggle');
+        viewModeBtn.addEventListener('click', () => {
+          isGridView = !isGridView;
+          const singleView = document.getElementById('single-comic-view');
+          const gridView = document.getElementById('grid-comic-view');
+          if (isGridView) {
+            singleView.classList.add('hidden');
+            gridView.classList.remove('hidden');
+            viewModeBtn.textContent = 'Torna a Vista Singola';
+          } else {
+            gridView.classList.add('hidden');
+            singleView.classList.remove('hidden');
+            viewModeBtn.textContent = 'Vista Griglia (6 Tavole)';
+          }
+          playComicSound('flip');
+          refreshComicView();
+        });
+
+        // Navigazione Tavole (Pulsanti e Tasti Freccia)
+        document.getElementById('prev-panel-btn').addEventListener('click', () => {
+          if (currentPanelIndex > 0) {
+            currentPanelIndex--;
+            playComicSound('flip');
+            renderSinglePanel();
+          }
+        });
+
+        document.getElementById('next-panel-btn').addEventListener('click', () => {
+          if (currentPanelIndex < comicPanels.length - 1) {
+            currentPanelIndex++;
+            playComicSound('flip');
+            renderSinglePanel();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+          if (!isGridView && e.key === 'ArrowRight' && currentPanelIndex < comicPanels.length - 1) {
+            currentPanelIndex++;
+            playComicSound('flip');
+            renderSinglePanel();
+          } else if (!isGridView && e.key === 'ArrowLeft' && currentPanelIndex > 0) {
+            currentPanelIndex--;
+            playComicSound('flip');
+            renderSinglePanel();
+          } else if (e.key === 'Escape') {
+            closeHotspotModal();
+          }
+        });
+
+        // Scelte Interattive nella Tavola 6
+        const outcomes = {
+          baciyelmo: "<strong>Scelta storica di Sancho!</strong> Coniando il neologismo <em>baciyelmo</em> (basin-helmet), Sancho salva la pace sociale senza umiliare la follia nobile del suo padrone: è la nascita del prospettivismo moderno.",
+          realist: "<strong>Reazione di Don Chisciotte:</strong> «Tu sei un semplice scudiero legato alle apparenze materiali! Chi ha l'animo cavalleresco riconosce l'oro oltre il velo dell'incantesimo.»",
+          idealist: "<strong>Reazione di Don Chisciotte:</strong> «Finalmente anche i tuoi occhi si aprono alla verità della cavalleria errante! Presto conquisteremo un intero regno.»"
+        };
+
+        document.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-choice');
+            const outcomeEl = document.getElementById('choice-outcome');
+            outcomeEl.innerHTML = outcomes[key];
+            outcomeEl.classList.remove('hidden');
+            playComicSound('clang');
+          });
+        });
+
+        // Chiusura Modale Hotspot cliccando fuori
+        document.getElementById('hotspot-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'hotspot-modal') closeHotspotModal();
+        });
+
+        // Quiz di Autovalutazione
+        document.getElementById('quiz-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const answers = { q1: 'a', q2: 'b', q3: 'a', q4: 'b' };
+          let score = 0;
+          let unanswered = 0;
+
+          Object.keys(answers).forEach(q => {
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            if (!selected) {
+              unanswered++;
+            } else if (selected.value === answers[q]) {
+              score++;
+            }
+          });
+
+          const resultBox = document.getElementById('quiz-result');
+          resultBox.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-200', 'bg-emerald-50', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-200');
+
+          if (unanswered > 0) {
+            resultBox.textContent = "Rispondi a tutte e 4 le domande prima di verificare il punteggio!";
+            resultBox.classList.add('bg-rose-50', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-200');
+            return;
+          }
+
+          playComicSound('clang');
+          if (score === 4) {
+            resultBox.innerHTML = `🏆 <strong>Eccellente! 4/4 risposte corrette.</strong> Padroneggi perfettamente i collegamenti tra Ariosto, Cervantes e la nascita del romanzo inglese!`;
+            resultBox.classList.add('bg-emerald-50', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-200');
+          } else {
+            resultBox.innerHTML = `📊 <strong>Hai totalizzato ${score}/4.</strong> Rileggi le schede di confronto IT/EN e i punti interrogativi sulle tavole del fumetto per raggiungere il punteggio pieno!`;
+            resultBox.classList.add('bg-rose-50', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-200');
+          }
+        });
+
+        // Animazione comparsa allo scorrimento
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          revealEls.forEach(el => obs.observe(el));
+        } else {
+          revealEls.forEach(el => el.classList.add('visible'));
+        }
+      } catch (err) {
+        console.error('Errore inizializzazione:', err);
+      }
+    });
+  </script>
+</body>
+</html>
